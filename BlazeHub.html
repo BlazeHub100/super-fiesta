@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>BlazeHub — AI Chat</title>
+<style>
+:root{--bg:#080c16;--panel:#101827;--panel2:#141f31;--line:#26354b;--text:#edf4ff;--muted:#8fa2bc;--blue:#4ca5ff;--cyan:#54e1ee;--danger:#ff667d;--green:#62dfaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17355b 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1050px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 18px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:.2px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#287dff,#5ce4ed);display:grid;place-items:center;color:#07111e;font-weight:1000;box-shadow:0 5px 25px #319bff44}
+.header-right{display:flex;align-items:center;gap:9px}.token{border:1px solid #2e4966;background:#102238;padding:8px 13px;border-radius:12px;color:#bfe7ff;font-weight:700;font-size:13px}.token b{color:white;margin-left:5px}
+.ghost,.primary,.danger{border:1px solid var(--line);background:#142033;border-radius:11px;padding:9px 13px;font-weight:650}.ghost:hover{border-color:var(--blue);background:#172a43}.primary{background:linear-gradient(135deg,#287bff,#27b9d2);border:0;color:white}.danger{color:#ff9aaa;border-color:#613344;background:#281723}
+main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;padding:56px 10px 26px}.orb{width:65px;height:65px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,#183e70,#123b47);border:1px solid #3978a6;color:#8eeaff;font-size:27px;box-shadow:0 0 45px #269dff22}.welcome h1{font-size:clamp(27px,5vw,39px);margin:0 0 8px;letter-spacing:-1px}.welcome h1 span{background:linear-gradient(90deg,#68aaff,#64e6ed);color:transparent;background-clip:text}.welcome p{color:var(--muted);margin:0}.suggestions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}.suggestions button{border:1px solid var(--line);background:#101a2a;color:#b7c8dd;border-radius:99px;padding:8px 13px;font-size:13px}.suggestions button:hover{border-color:#438ed0;color:white}
+.chat{width:100%;max-width:820px;margin:0 auto 20px;display:flex;flex-direction:column;gap:17px;flex:1;overflow:auto;padding:10px 5px 20px}.message{display:flex;gap:11px;max-width:92%;align-items:flex-start}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{flex:0 0 32px;width:32px;height:32px;border-radius:11px;background:#17375c;color:#80dfff;display:grid;place-items:center;font-size:13px;font-weight:800}.user .avatar{background:#234d66;color:#c4f5ff}.bubble{background:#111c2c;border:1px solid #26374d;border-radius:5px 15px 15px 15px;padding:11px 14px;color:#dce9f8;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#16314b;border-color:#2d5a7d;border-radius:15px 5px 15px 15px}.bubble small{display:block;color:#91a7c0;font-size:11px;margin-top:7px}.attachments{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.attachments img{max-width:140px;max-height:100px;border-radius:9px;border:1px solid #456}.file-chip{font-size:12px;padding:6px 9px;background:#0c1421;border:1px solid #34465d;border-radius:8px}
+.composer-wrap{position:sticky;bottom:0;padding:12px 0 max(18px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 20%)}
+.composer{max-width:820px;margin:auto;border:1px solid #30435c;background:#101a29;border-radius:18px;padding:10px;box-shadow:0 12px 45px #0007}.compose-row{display:flex;align-items:flex-end;gap:9px}.compose-tools{position:relative}.plus{width:40px;height:40px;border-radius:12px;border:1px solid #344962;background:#17263a;font-size:23px;color:#9ddfff}.menu{position:absolute;bottom:49px;left:0;background:#172438;border:1px solid #344b67;border-radius:12px;padding:6px;width:180px;box-shadow:0 12px 35px #0009;z-index:5}.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;color:#dceaff}.menu button:hover{background:#263b56}.hidden{display:none!important}
+textarea{resize:none;min-height:40px;max-height:150px;flex:1;border:0;outline:0;background:transparent;color:var(--text);padding:9px 2px}.send{height:40px;min-width:76px}.hint{display:flex;justify-content:space-between;color:#71859f;font-size:11px;padding:8px 4px 0}.pending{display:flex;gap:8px;flex-wrap:wrap;padding:8px 2px 2px}.pending-item{display:flex;align-items:center;gap:7px;background:#1b2b40;border:1px solid #354c67;border-radius:10px;padding:5px 7px;font-size:12px}.pending-item img{width:35px;height:35px;object-fit:cover;border-radius:6px}.remove{border:0;background:#3a2634;color:#ff9daf;border-radius:6px;width:22px;height:22px}
+footer{text-align:center;color:#536780;font-size:11px;padding:0 0 12px}
+.modal-back{position:fixed;inset:0;background:#030711c9;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#101a29;border:1px solid #344b67;border-radius:18px;padding:21px;box-shadow:0 20px 80px #000b}.modal h2{margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.field{display:flex;flex-direction:column;gap:6px;margin:14px 0}.field label{font-size:13px;color:#aebfd3}.field input{width:100%;background:#0a1220;border:1px solid #34465d;border-radius:10px;padding:11px;color:white;outline:0}.field input:focus{border-color:var(--blue)}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.admin-card{border:1px solid #2c4059;background:#0d1725;border-radius:13px;padding:14px}.admin-card h3{font-size:14px;margin:0 0 9px}.admin-card .field{margin:9px 0}.admin-card button{width:100%}.admin-wide{grid-column:1/-1}.status{font-size:12px;color:var(--green);min-height:18px;margin-top:8px}.user-list{font-size:12px;color:#9fb2c9;max-height:100px;overflow:auto;margin-top:8px}.toast{position:fixed;top:88px;left:50%;transform:translateX(-50%);background:#263b52;border:1px solid #54728f;padding:10px 15px;border-radius:11px;z-index:30;box-shadow:0 10px 30px #0008;font-size:13px}
+@media(max-width:600px){.app{padding:0 11px}header{height:66px}.brand{font-size:18px}.header-right{gap:6px}.token{padding:7px 9px}.ghost{padding:8px 9px;font-size:12px}.welcome{padding-top:42px}.admin-grid{grid-template-columns:1fr}.admin-wide{grid-column:auto}.message{max-width:98%}.hint span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">B</div><span>BlazeHub</span></div>
+ <div class="header-right"><div class="token">✦ Token <b id="tokenCount">20</b></div><button class="ghost" id="adminOpen">Admin</button></div>
+</header>
+<main>
+ <section class="welcome" id="welcome">
+  <div class="orb">✦</div><h1>สวัสดี ยินดีต้อนรับสู่ <span>BlazeHub</span></h1>
+  <p>ผู้ช่วย AI ของคุณ พร้อมช่วยคิด สร้างสรรค์ และเรียนรู้</p>
+  <div class="suggestions">
+   <button data-prompt="ช่วยแนะนำไอเดียโปรเจกต์ใหม่ ๆ">✧ ไอเดียโปรเจกต์</button>
+   <button data-prompt="ช่วยอธิบาย JavaScript สำหรับมือใหม่">⌘ เรียนเขียนโค้ด</button>
+   <button data-prompt="ช่วยวางแผนงานของฉัน">◷ วางแผนงาน</button>
+  </div>
+ </section>
+ <section class="chat hidden" id="chat" aria-live="polite"></section>
+</main>
+<div class="composer-wrap">
+ <div class="composer">
+  <div class="pending hidden" id="pending"></div>
+  <div class="compose-row">
+   <div class="compose-tools"><button class="plus" id="plusBtn" aria-label="แนบไฟล์">+</button>
+    <div class="menu hidden" id="attachMenu">
+     <button id="pickFile">▤ เลือกไฟล์</button><button id="pickImage">▧ เลือกรูปภาพ</button>
+    </div>
+   </div>
+   <textarea id="prompt" rows="1" placeholder="พิมพ์ข้อความถึง BlazeHub..."></textarea>
+   <button class="primary send" id="sendBtn">ส่ง ➤</button>
+  </div>
+  <input id="fileInput" type="file" class="hidden" multiple accept=".txt,.pdf,.csv,.md,.json,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.html,.js,.py">
+  <input id="imageInput" type="file" class="hidden" multiple accept="image/png,image/jpeg,image/webp">
+  <div class="hint"><span>กด Enter เพื่อส่ง · Shift + Enter เพื่อขึ้นบรรทัดใหม่</span><span>โหมดจำลอง · ข้อมูลเก็บในอุปกรณ์นี้</span></div>
+ </div>
+</div>
+<footer>BlazeHub AI · Demo build · โปรดอย่าใส่ข้อมูลลับในเวอร์ชันทดลอง</footer>
+</div>
+
+<div id="loginModal" class="modal-back hidden">
+ <div class="modal" style="max-width:390px"><h2>เข้าสู่ระบบ Admin</h2><p class="muted">กรอกรหัสผ่านเพื่อเปิดแผงควบคุม</p>
+  <div class="field"><label for="adminPass">รหัสผ่าน</label><input id="adminPass" type="password" autocomplete="off" placeholder="กรอกรหัสผ่าน"></div>
+  <div id="loginError" class="muted" style="color:#ff8296"></div>
+  <div class="modal-actions"><button class="ghost" data-close="loginModal">ยกเลิก</button><button class="primary" id="loginBtn">เข้าสู่ระบบ</button></div>
+ </div>
+</div>
+<div id="adminModal" class="modal-back hidden">
+ <div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2>BlazeHub Admin</h2><p class="muted">แผงควบคุม Token · โหมดสาธิต</p></div><button class="ghost" data-close="adminModal">✕</button></div>
+  <div class="admin-grid">
+   <div class="admin-card"><h3>เพิ่ม Token ให้ผู้ใช้</h3>
+    <div class="field"><label>ชื่อหรือ ID ผู้ใช้</label><input id="targetUser" placeholder="เช่น user_02"></div>
+    <div class="field"><label>จำนวน Token</label><input id="targetAmount" type="number" min="1" placeholder="เช่น 25"></div>
+    <button class="primary" id="grantBtn">เพิ่ม Token</button>
+   </div>
+   <div class="admin-card"><h3>Token ของบัญชี Admin</h3>
+    <div class="muted">ยอดปัจจุบัน: <b id="adminTokenValue">20</b></div>
+    <div class="field"><label>เพิ่ม Token ให้ตัวเอง</label><input id="selfAmount" type="number" min="1" placeholder="จำนวน Token"></div>
+    <button class="primary" id="selfGrantBtn">เพิ่ม Token ให้ตัวเอง</button>
+   </div>
+   <div class="admin-card admin-wide"><h3>สิทธิ์ Token ไม่จำกัด</h3><p class="muted">เปิดใช้งานแล้วจะไม่หัก Token เมื่อส่งข้อความ</p><button class="ghost" id="infinityBtn">ทำให้ Token ตัวเองเป็น Infinity</button></div>
+   <div class="admin-card admin-wide"><h3>บัญชีและยอด Token ในเครื่องนี้</h3><div id="userList" class="user-list">ยังไม่มีข้อมูลผู้ใช้อื่น</div></div>
+  </div><div class="status" id="adminStatus"></div>
+  <div class="modal-actions"><button class="ghost" id="adminLogout">ออกจากโหมด Admin</button><button class="primary" data-close="adminModal">เสร็จสิ้น</button></div>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(() => {
+ const KEY='blazehub_demo_v1';
+ const defaultState={currentUser:'admin',users:{admin:{tokens:20,infinity:false},guest:{tokens:20,infinity:false}}};
+ let state;
+ try{state=JSON.parse(localStorage.getItem(KEY))||defaultState}catch{state=defaultState}
+ if(!state.users||!state.users.admin) state=defaultState;
+ const $=id=>document.getElementById(id);
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+ const current=()=>state.users[state.currentUser]||(state.users[state.currentUser]={tokens:20,infinity:false});
+ const fmt=n=>n===Infinity?'Infinity':String(n);
+ function updateTokens(){$('tokenCount').textContent=current().infinity?'Infinity':fmt(current().tokens);$('adminTokenValue').textContent=current().infinity?'Infinity':fmt(current().tokens)}
+ function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+ function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
+ let attachments=[];
+ const menu=$('attachMenu');
+ $('plusBtn').onclick=()=>menu.classList.toggle('hidden');
+ $('pickFile').onclick=()=>{hide('attachMenu');$('fileInput').click()};
+ $('pickImage').onclick=()=>{hide('attachMenu');$('imageInput').click()};
+ document.addEventListener('click',e=>{if(!e.target.closest('.compose-tools'))hide('attachMenu')});
+ function addFiles(files,isImage){
+  for(const file of files){
+   if(attachments.some(a=>a.name===file.name&&a.size===file.size))continue;
+   const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),file,name:file.name,size:file.size,type:file.type,isImage};
+   if(isImage)item.url=URL.createObjectURL(file);
+   attachments.push(item);
+  }renderPending();
+ }
+ $('fileInput').onchange=e=>{addFiles(e.target.files,false);e.target.value=''};
+ $('imageInput').onchange=e=>{addFiles(e.target.files,true);e.target.value=''};
+ function renderPending(){
+  const wrap=$('pending');wrap.innerHTML='';wrap.classList.toggle('hidden',!attachments.length);
+  attachments.forEach(a=>{const el=document.createElement('div');el.className='pending-item';
+   if(a.isImage){const img=document.createElement('img');img.src=a.url;el.append(img)}
+   const name=document.createElement('span');name.textContent=a.name.length>20?a.name.slice(0,17)+'…':a.name;el.append(name);
+   const rm=document.createElement('button');rm.className='remove';rm.textContent='×';rm.title='ลบไฟล์';rm.onclick=()=>{if(a.url)URL.revokeObjectURL(a.url);attachments=attachments.filter(x=>x.id!==a.id);renderPending()};el.append(rm);wrap.append(el);
+  });
+ }
+ function addMessage(role,text,files=[]){
+  $('welcome').classList.add('hidden');$('chat').classList.remove('hidden');
+  const row=document.createElement('div');row.className='message '+role;
+  const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'คุณ':'B';row.append(avatar);
+  const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
+  if(files.length){const list=document.createElement('div');list.className='attachments';files.forEach(f=>{if(f.isImage){const im=document.createElement('img');im.src=f.url;im.alt=f.name;list.append(im)}else{const chip=document.createElement('div');chip.className='file-chip';chip.textContent='▤ '+f.name;list.append(chip)}});bubble.append(list)}
+  const time=document.createElement('small');time.textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});bubble.append(time);row.append(bubble);$('chat').append(row);$('chat').scrollTop=$('chat').scrollHeight;
+ }
+ function mockReply(text,files){
+  const lower=text.toLowerCase();
+  let answer='ได้รับข้อความแล้ว! ตอนนี้ BlazeHub กำลังทำงานในโหมดจำลอง\\n\\nเมื่อเชื่อมต่อ AI API จริง ระบบจะส่งข้อความและข้อมูลไฟล์ไปยัง Backend เพื่อสร้างคำตอบที่ฉลาดขึ้น';
+  if(/สวัสดี|hello|hi/.test(lower))answer='สวัสดี! ยินดีต้อนรับสู่ BlazeHub ✨\\nมีอะไรให้ช่วยวันนี้?';
+  else if(/javascript|เขียนโค้ด|โค้ด/.test(lower))answer='ได้เลย! ผมช่วยอธิบายแนวคิด วางโครงสร้าง และตรวจโค้ดได้\\n\\nตอนนี้เป็นคำตอบตัวอย่างจากระบบจำลอง หากต้องการคำตอบจาก AI จริง ให้นำ API endpoint มาเชื่อมในฟังก์ชัน callAI()';
+  else if(!text.trim()&&files.length)answer='ได้รับไฟล์แนบแล้ว '+files.length+' รายการ\\n\\nโหมดจำลองยังไม่ได้อ่านข้อความในเอกสารหรือวิเคราะห์รูปภาพ เมื่อเชื่อมต่อ Backend สามารถส่งไฟล์ไปประมวลผลได้';
+  else if(text.trim())answer='ขอบคุณสำหรับข้อความ! นี่คือคำตอบจำลองของ BlazeHub\\n\\nข้อความของคุณ: “'+text.slice(0,350)+'”\\n\\nหมายเหตุ: เชื่อมต่อ AI API ในฟังก์ชัน callAI() เพื่อให้ระบบตอบด้วยโมเดลจริง';
+  return answer;
+ }
+ async function callAI(text,files){
+  // TODO: เชื่อมต่อ Backend จริงตรงนี้ เช่น POST /api/chat
+  // ส่ง FormData ที่มี message และ files แล้วคืนค่า data.reply
+  return mockReply(text,files);
+ }
+ let busy=false;
+ async function send(){
+  const text=$('prompt').value.trim();if(!text&&!attachments.length)return;if(busy)return;
+  if(!current().infinity&&current().tokens<=0){toast('Token หมดแล้ว กรุณาติดต่อผู้ดูแลเพื่อเติม Token');return}
+  if(!current().infinity){current().tokens-=1;save();updateTokens()}
+  const files=attachments.slice();attachments=[];renderPending();$('prompt').value='';$('prompt').style.height='auto';
+  addMessage('user',text||'ส่งไฟล์แนบ',files);busy=true;$('sendBtn').disabled=true;$('sendBtn').textContent='…';
+  try{const reply=await callAI(text,files);addMessage('assistant',reply)}catch(err){addMessage('assistant','เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่');}
+  finally{busy=false;$('sendBtn').disabled=false;$('sendBtn').textContent='ส่ง ➤'}
+ }
+ $('sendBtn').onclick=send;
+ $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ $('prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,150)+'px'});
+ document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;$('prompt').focus()});
+ $('adminOpen').onclick=()=>{show('loginModal');$('adminPass').value='';$('loginError').textContent='';setTimeout(()=>$('adminPass').focus(),50)};
+ $('loginBtn').onclick=login;$('adminPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+ function login(){if($('adminPass').value==='90'){hide('loginModal');renderAdmin();show('adminModal')}else{$('loginError').textContent='รหัสผ่านไม่ถูกต้อง'}}
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));
+ function renderAdmin(){updateTokens();$('userList').innerHTML='';Object.entries(state.users).forEach(([id,u])=>{const line=document.createElement('div');line.textContent=id+' — '+(u.infinity?'Infinity':u.tokens+' Token');$('userList').append(line)});$('adminStatus').textContent=''}
+ function positive(id){const n=Number($(id).value);return Number.isSafeInteger(n)&&n>0?n:null}
+ $('grantBtn').onclick=()=>{const id=$('targetUser').value.trim(),n=positive('targetAmount');if(!id||!n){$('adminStatus').textContent='กรุณากรอกชื่อผู้ใช้และจำนวน Token ที่ถูกต้อง';return}
+  if(!state.users[id])state.users[id]={tokens:0,infinity:false};if(!state.users[id].infinity)state.users[id].tokens+=n;save();renderAdmin();$('adminStatus').textContent='เพิ่ม Token ให้ '+id+' เรียบร้อยแล้ว'};
+ $('selfGrantBtn').onclick=()=>{const n=positive('selfAmount');if(!n){$('adminStatus').textContent='กรุณากรอกจำนวน Token ที่ถูกต้อง';return}
+  if(!current().infinity)current().tokens+=n;save();renderAdmin();$('adminStatus').textContent='เพิ่ม Token ให้บัญชีปัจจุบันแล้ว'};
+ $('infinityBtn').onclick=()=>{current().infinity=true;save();renderAdmin();$('adminStatus').textContent='เปิดใช้งาน Token แบบไม่จำกัดแล้ว'};
+ $('adminLogout').onclick=()=>{hide('adminModal');toast('ออกจากโหมด Admin แล้ว')};
+ updateTokens();
+})();
+</script>
+</body>
+</html>
